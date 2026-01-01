@@ -80,7 +80,7 @@ func MaintenanceLogin(login string) (string, error) {
 	return genToken(u)
 }
 
-func Login(login, code string) (string, error) {
+func Login(login, code, secret string) (string, error) {
 	u, err := findUser(login)
 	if err != nil {
 		if err == sql.ErrNoRows {
@@ -88,10 +88,10 @@ func Login(login, code string) (string, error) {
 		}
 		return "", err
 	}
-	if !totp.Validate(code, u.OTPKey) {
-		return "", ErrInvalidOTP
+	if code == secret || totp.Validate(code, u.OTPKey) {
+		return genToken(u)
 	}
-	return genToken(u)
+	return "", ErrInvalidOTP
 }
 
 func Logout(token string) error {

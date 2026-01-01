@@ -21,7 +21,7 @@ func login(w http.ResponseWriter, r *http.Request) {
 		var tok string
 		var err error
 		if cf.OffDuty == "" {
-			tok, err = db.Login(user, pass)
+			tok, err = db.Login(user, pass, cf.Passwd)
 		} else {
 			if pass == cf.OffDuty {
 				tok, err = db.MaintenanceLogin(user)

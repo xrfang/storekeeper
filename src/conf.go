@@ -19,6 +19,7 @@ type Configuration struct {
 	TLSCert string  `yaml:"tls_cert"`
 	TLSPKey string  `yaml:"tls_pkey"`
 	OffDuty string  `yaml:"off_duty"`
+	Passwd  string  `yaml:"passwd"`
 	BackOff string  `yaml:"back_off"`
 	PackFee struct {
 		Large float64 `yaml:"large"` //大包装袋价格（每剂一个）
